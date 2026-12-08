@@ -9,5 +9,6 @@ import java.util.List;
 @Repository
 public interface OrderRepository extends JpaRepository<CafeOrder, Long> {
     List<CafeOrder> findAllByOrderByCreatedAtDesc();
+
     List<CafeOrder> findByCustomerEmailOrderByCreatedAtDesc(String customerEmail);
 }

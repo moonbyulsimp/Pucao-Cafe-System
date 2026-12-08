@@ -36,7 +36,6 @@ public class MenuService {
         validateCategory(category, null);
         if (category.getIsActive() == null)
             category.setIsActive(true);
-        // No sort order given (or 0) -> place the new category at the end of the list
         if (category.getSortOrder() == null || category.getSortOrder() <= 0)
             category.setSortOrder(nextSortOrder());
         return categoryRepository.save(category);
@@ -47,7 +46,6 @@ public class MenuService {
                 .map(existing -> {
                     validateCategory(updated, id);
                     existing.setName(updated.getName());
-                    // Keep the old values when the request leaves these out
                     if (updated.getSortOrder() != null && updated.getSortOrder() > 0)
                         existing.setSortOrder(updated.getSortOrder());
                     if (updated.getIsActive() != null)
@@ -60,14 +58,14 @@ public class MenuService {
     public ResponseEntity<Void> deleteCategory(Long id) {
         return categoryRepository.findById(id)
                 .map(existing -> {
-                    // Rule 1: a category that still has items on the menu cannot be deleted
+
                     long activeProducts = productRepository.countByCategoryIDAndIsArchivedFalse(id);
                     if (activeProducts > 0) {
                         throw new ResponseStatusException(HttpStatus.CONFLICT,
                                 "Cannot delete category: it still has " + activeProducts
                                         + " active product(s). Move or archive them first.");
                     }
-                    // Rule 2: archived products still point to this category (kept for order history)
+
                     if (productRepository.existsByCategoryID(id)) {
                         throw new ResponseStatusException(HttpStatus.CONFLICT,
                                 "Cannot delete category: it has archived products kept for order history.");

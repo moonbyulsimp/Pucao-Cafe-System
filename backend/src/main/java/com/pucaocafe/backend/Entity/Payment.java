@@ -31,26 +31,62 @@ public class Payment {
     @Column(name = "verified_at")
     private OffsetDateTime verifiedAt;
 
-    public Payment() {}
+    public Payment() {
+    }
 
-    public Long getPaymentID() { return paymentID; }
-    public void setPaymentID(Long paymentID) { this.paymentID = paymentID; }
+    public Long getPaymentID() {
+        return paymentID;
+    }
 
-    public Long getOrderID() { return orderID; }
-    public void setOrderID(Long orderID) { this.orderID = orderID; }
+    public void setPaymentID(Long paymentID) {
+        this.paymentID = paymentID;
+    }
 
-    public String getReferenceNumber() { return referenceNumber; }
-    public void setReferenceNumber(String referenceNumber) { this.referenceNumber = referenceNumber; }
+    public Long getOrderID() {
+        return orderID;
+    }
 
-    public BigDecimal getAmount() { return amount; }
-    public void setAmount(BigDecimal amount) { this.amount = amount; }
+    public void setOrderID(Long orderID) {
+        this.orderID = orderID;
+    }
 
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public String getReferenceNumber() {
+        return referenceNumber;
+    }
 
-    public OffsetDateTime getSubmittedAt() { return submittedAt; }
-    public void setSubmittedAt(OffsetDateTime submittedAt) { this.submittedAt = submittedAt; }
+    public void setReferenceNumber(String referenceNumber) {
+        this.referenceNumber = referenceNumber;
+    }
 
-    public OffsetDateTime getVerifiedAt() { return verifiedAt; }
-    public void setVerifiedAt(OffsetDateTime verifiedAt) { this.verifiedAt = verifiedAt; }
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public OffsetDateTime getSubmittedAt() {
+        return submittedAt;
+    }
+
+    public void setSubmittedAt(OffsetDateTime submittedAt) {
+        this.submittedAt = submittedAt;
+    }
+
+    public OffsetDateTime getVerifiedAt() {
+        return verifiedAt;
+    }
+
+    public void setVerifiedAt(OffsetDateTime verifiedAt) {
+        this.verifiedAt = verifiedAt;
+    }
 }
