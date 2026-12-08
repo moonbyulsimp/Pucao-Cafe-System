@@ -198,6 +198,12 @@ public class MenuService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Product price must be greater than zero");
         }
 
+        if (product.getImageURL() != null && product.getImageURL().trim().toLowerCase().startsWith("data:")) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Base64 data URLs are not allowed for imageURL. Use a hosted image URL or /menu/ path.");
+        }
+
         boolean duplicateExists = existingProductId == null
                 ? productRepository.existsByCategoryIDAndNameIgnoreCaseAndIsArchivedFalse(
                         product.getCategoryID(), trimmedName)
