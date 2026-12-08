@@ -9,7 +9,7 @@ import { useCatalog } from './hooks/useCatalog'
 import { useOrders } from './hooks/useOrders'
 import { useStaffAccounts } from './hooks/useStaffAccounts'
 
-const POLL_INTERVAL_MS = 30000
+const POLL_INTERVAL_MS = 60000
 
 // Customer pages that the browser Back button can return to
 const CUSTOMER_PAGES = [
@@ -37,7 +37,7 @@ export default function App() {
   const { refresh: refreshOrders } = orderData
   const { refresh: refreshStaff } = staff
 
-  // Hydrate initial data once, then poll orders every 30s only while the tab is visible
+  // Hydrate initial data once, then poll orders every 60s only while the tab is visible
   useEffect(() => {
     refreshCatalog()
     refreshOrders()

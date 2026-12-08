@@ -28,8 +28,21 @@ export function useOrders(user) {
   const [readIds, setReadIds] = useState(() => loadReadIds(user?.id))
   const userId = user?.id
 
+  const userEmail = user?.email
+  const isStaff = user?.role === 'staff' || user?.role === 'admin'
+
   const refresh = useCallback(() => {
-    api.getOrders().then((data) => Array.isArray(data) && setOrders(data)).catch(() => {})
+    // Guests have no orders, so skip the requests entirely to save bandwidth
+    if (!userId && !userEmail) {
+      setOrders([])
+      setPayments([])
+      return
+    }
+    // Staff need every order; customers only fetch their own
+    api
+      .getOrders(isStaff ? undefined : userEmail)
+      .then((data) => Array.isArray(data) && setOrders(data))
+      .catch(() => {})
     api.getPayments().then((data) => Array.isArray(data) && setPayments(data)).catch(() => {})
     if (userId) {
       setReadIds(loadReadIds(userId))
@@ -41,7 +54,7 @@ export function useOrders(user) {
       setServerNotifications([])
       setLocalNotifications([])
     }
-  }, [userId])
+  }, [userId, userEmail, isStaff])
 
   const pushNotification = (title, message) =>
     setLocalNotifications((prev) => [
