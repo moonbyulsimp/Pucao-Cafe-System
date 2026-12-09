@@ -1,0 +1,139 @@
+/* Authentication */
+.auth-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 48% 52%;
+    background: white;
+}
+
+.auth-story {
+    padding: 55px clamp(36px, 6vw, 90px);
+    background: linear-gradient(140deg, #5c3d2bdb, #3a2419e8), url('/pucao-hero.webp') center/cover;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.auth-story .logo {
+    margin-bottom: 100px;
+}
+
+.auth-story h1 {
+    font: 700 clamp(42px, 5vw, 68px)/1.02 'Playfair Display', serif;
+    letter-spacing: -.03em;
+    margin-bottom: 22px;
+}
+
+.auth-story>div>p {
+    max-width: 520px;
+    color: #f5e9dd;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.story-note {
+    border-top: 1px solid #ffffff2b;
+    padding-top: 22px;
+}
+
+.story-note .sample-tag {
+    background: #ffffff1c;
+    color: #f9dfbf;
+}
+
+.story-note p {
+    font-size: 12px;
+    margin-top: 10px;
+    color: #e9d8ca;
+}
+
+.auth-panel {
+    display: grid;
+    place-items: center;
+    padding: 36px;
+}
+
+.auth-card {
+    width: min(100%, 460px);
+}
+
+.auth-card h2 {
+    font: 700 35px 'Playfair Display', serif;
+    margin-bottom: 8px;
+}
+
+.auth-card>.muted {
+    margin-bottom: 25px;
+}
+
+.role-picker {
+    background: #f5f0ea;
+    padding: 4px;
+    border-radius: 11px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin-bottom: 20px;
+}
+
+.role-picker button {
+    border: 0;
+    padding: 9px;
+    background: transparent;
+    border-radius: 8px;
+    text-transform: capitalize;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.role-picker button.active {
+    color: var(--brown);
+    background: white;
+    box-shadow: 0 2px 7px #4a2a1715;
+}
+
+.form-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0 20px;
+}
+
+.checkline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-weight: 500;
+}
+
+.checkline input {
+    width: auto;
+}
+
+.auth-switch,
+.helper {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.auth-switch button {
+    color: var(--brown);
+    font-weight: 700;
+    background: none;
+    border: 0;
+}
+
+.helper {
+    background: #f9f5ef;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.mobile-logo {
+    display: none;
+    margin-bottom: 50px;
+}

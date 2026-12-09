@@ -1,0 +1,6 @@
+export { CartPage } from './pages/CartPage'
+export { Checkout } from './pages/Checkout'
+export { MyOrders } from './pages/MyOrders'
+export { Notifications } from './pages/Notifications'
+export { Profile } from './pages/Profile'
+export { Tracking } from './pages/Tracking'

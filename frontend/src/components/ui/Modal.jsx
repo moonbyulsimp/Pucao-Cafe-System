@@ -1,0 +1,15 @@
+export function Modal({ title, children, onClose }) {
+  return (
+    <div className="modal-backdrop" onMouseDown={onClose}>
+      <div className="modal" onMouseDown={(e) => e.stopPropagation()}>
+        <div className="modal-head">
+          <h2>{title}</h2>
+          <button className="icon-btn" onClick={onClose} aria-label="Close modal">
+            ×
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>
+  )
+}

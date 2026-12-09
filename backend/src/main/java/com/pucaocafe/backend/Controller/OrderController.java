@@ -1,0 +1,59 @@
+package com.pucaocafe.backend.Controller;
+
+import com.pucaocafe.backend.Entity.CafeOrder;
+import com.pucaocafe.backend.Entity.DeliveryZone;
+import com.pucaocafe.backend.Service.OrderService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api")
+public class OrderController {
+    private final OrderService orderService;
+
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
+    @GetMapping("/orders")
+    public List<CafeOrder> getOrders(@RequestParam(required = false) String email) {
+        return orderService.getOrders(email);
+    }
+
+    @PostMapping("/orders")
+    public CafeOrder createOrder(@RequestBody CafeOrder order) {
+        return orderService.createOrder(order);
+    }
+
+    @PatchMapping("/orders/{id}/status")
+    public ResponseEntity<CafeOrder> updateOrderStatus(
+            @PathVariable Long id,
+            @RequestBody Map<String, String> body) {
+        return orderService.updateOrderStatus(id, body);
+    }
+
+    @GetMapping("/delivery-zones")
+    public List<DeliveryZone> getZones() {
+        return orderService.getZones();
+    }
+
+    @PostMapping("/delivery-zones")
+    public DeliveryZone createZone(@RequestBody DeliveryZone zone) {
+        return orderService.createZone(zone);
+    }
+
+    @PutMapping("/delivery-zones/{id}")
+    public ResponseEntity<DeliveryZone> updateZone(
+            @PathVariable Long id,
+            @RequestBody DeliveryZone updated) {
+        return orderService.updateZone(id, updated);
+    }
+
+    @GetMapping("/reports/summary")
+    public Map<String, Object> getReportSummary() {
+        return orderService.getReportSummary();
+    }
+}

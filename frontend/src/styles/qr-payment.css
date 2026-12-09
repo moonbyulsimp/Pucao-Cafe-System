@@ -1,0 +1,89 @@
+/* QR payment and verification */
+.payment-card h1 {
+    margin-top: 4px;
+}
+
+.qr-placeholder {
+    width: 180px;
+    height: 180px;
+    margin: 18px auto;
+    border: 10px solid white;
+    outline: 1px solid var(--border);
+    box-shadow: inset 0 0 0 7px var(--brown), inset 0 0 0 18px white, inset 0 0 0 25px var(--brown);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(45deg, var(--brown) 0 7px, white 7px 14px);
+    color: white;
+    text-shadow: 0 1px 3px #000;
+}
+
+.qr-placeholder span,
+.qr-placeholder small {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.qr-placeholder b {
+    font-size: 38px;
+    line-height: 1;
+}
+
+.payment-instruction {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.pending-icon {
+    color: #95631f;
+    background: #fff0cf;
+}
+
+.payments-table .table-row {
+    grid-template-columns: .7fr .7fr 1fr 1.3fr .8fr 1.6fr;
+}
+
+.payment-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.payment-actions button {
+    border: 0;
+    background: #e7f4ed;
+    color: var(--green);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.payment-actions button.fail {
+    background: #faeae7;
+    color: var(--red);
+}
+
+.advance-action {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.advance-action small {
+    color: var(--red);
+}
+
+.zone-row {
+    grid-template-columns: 1fr auto auto auto auto;
+}
+
+.zone-row>span {
+    color: var(--muted);
+    font-size: 10px;
+}
