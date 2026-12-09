@@ -18,7 +18,10 @@ public class PaymentController {
     }
 
     @GetMapping
-    public List<Payment> getAllPayments() {
+    public List<Payment> getPayments(@RequestParam(required = false) String email) {
+        if (email != null && !email.isBlank()) {
+            return paymentService.getPaymentsForCustomer(email);
+        }
         return paymentService.getAllPayments();
     }
 
