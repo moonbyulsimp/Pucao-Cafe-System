@@ -43,7 +43,8 @@ export function useOrders(user) {
       .getOrders(isStaff ? undefined : userEmail)
       .then((data) => Array.isArray(data) && setOrders(data))
       .catch(() => {})
-    api.getPayments().then((data) => Array.isArray(data) && setPayments(data)).catch(() => {})
+    // Same rule for payments: customers only fetch the payments for their own orders
+    api.getPayments(isStaff ? undefined : userEmail).then((data) => Array.isArray(data) && setPayments(data)).catch(() => {})
     if (userId) {
       setReadIds(loadReadIds(userId))
       api

@@ -35,20 +35,29 @@ export default function App() {
 
   const { refresh: refreshCatalog } = catalog
   const { refresh: refreshOrders } = orderData
-  const { refresh: refreshStaff } = staff
+  const { refresh: refreshStaff, clear: clearStaff } = staff
+  const isStaffUser = auth.role === 'staff' || auth.role === 'admin'
 
   // Hydrate initial data once, then poll orders every 60s only while the tab is visible
   useEffect(() => {
     refreshCatalog()
     refreshOrders()
-    refreshStaff()
     const timer = setInterval(() => {
       if (!document.hidden) {
         refreshOrders()
       }
     }, POLL_INTERVAL_MS)
     return () => clearInterval(timer)
-  }, [refreshCatalog, refreshOrders, refreshStaff])
+  }, [refreshCatalog, refreshOrders])
+
+  // Only staff and admins load the staff accounts list; customers and guests never download it
+  useEffect(() => {
+    if (isStaffUser) {
+      refreshStaff()
+    } else {
+      clearStaff()
+    }
+  }, [isStaffUser, refreshStaff, clearStaff])
 
   const handlePlaceOrder = async (checkoutPayload) => {
     const order = await orderData.placeOrder(checkoutPayload, cart)
@@ -128,6 +137,7 @@ export default function App() {
       reference={reference}
       onPlaceOrder={handlePlaceOrder}
       onSubmitPayment={handleSubmitPayment}
+      onRefreshOrders={refreshOrders}
       onUpdateOrderStatus={orderData.updateOrderStatus}
       onSaveProfile={auth.saveProfile}
       onMarkNotificationRead={orderData.markNotificationRead}
