@@ -96,7 +96,12 @@ export function Checkout({ cart, go, zones, user, onPlaceOrder }) {
         estimate: selectedZone?.estimatedTime || '30–45 minutes',
       })
     } catch (err) {
-      setError(err?.message || 'Unable to place your order right now. Please try again.')
+      const msg = err?.message || ''
+      setError(
+        !msg || /internal server error|internal service error|request failed \(5\d\d\)/i.test(msg)
+          ? 'Retry, Confirm order again'
+          : msg
+      )
     } finally {
       setSubmitting(false)
     }
