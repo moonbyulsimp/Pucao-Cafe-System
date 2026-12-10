@@ -52,7 +52,7 @@ export function StaffApp({
 
   const content = {
     dashboard: <Dashboard role={role} go={setPage} orders={orders} payments={payments} />,
-    'staff-orders': <StaffOrders orders={orders} onUpdateStatus={onUpdateOrderStatus} onVerifyPayment={onVerifyPayment} />,
+    'staff-orders': <StaffOrders orders={orders} payments={payments} onUpdateStatus={onUpdateOrderStatus} onVerifyPayment={onVerifyPayment} />,
     pickups: <ScheduleList kind="Pickup" orders={orders} onUpdateStatus={onUpdateOrderStatus} onVerifyPayment={onVerifyPayment} />,
     deliveries: <ScheduleList kind="Delivery" orders={orders} onUpdateStatus={onUpdateOrderStatus} onVerifyPayment={onVerifyPayment} />,
     availability: <Availability products={products} categories={categories} onToggleAvailability={onToggleAvailability} />,

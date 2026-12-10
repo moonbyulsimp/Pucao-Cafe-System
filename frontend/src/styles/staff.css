@@ -1404,3 +1404,23 @@
     height: 29px;
   }
 }
+/* Orders tab pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 0 4px;
+}
+
+.pagination-info {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .pagination {
+    justify-content: space-between;
+    gap: 8px;
+  }
+}

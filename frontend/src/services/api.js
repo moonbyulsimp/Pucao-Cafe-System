@@ -42,6 +42,13 @@ export const api = {
 
   // Orders & Zones
   getOrders: (email) => request(email ? `/orders?email=${encodeURIComponent(email)}` : '/orders'),
+  getOrdersPage: ({ page = 0, size = 10, status, type, search } = {}) => {
+    const params = new URLSearchParams({ page: String(page), size: String(size) })
+    if (status && status !== 'All') params.set('status', status)
+    if (type && !type.startsWith('All')) params.set('type', type)
+    if (search && search.trim()) params.set('search', search.trim())
+    return request(`/orders/paged?${params}`)
+  },
   createOrder: (payload) => request('/orders', { method: 'POST', body: JSON.stringify(payload) }),
   updateOrderStatus: (id, status, cancellationReason) =>
     request(`/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status, cancellationReason }) }),

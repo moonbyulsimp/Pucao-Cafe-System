@@ -5,11 +5,18 @@ import com.pucaocafe.backend.Entity.DeliveryZone;
 import com.pucaocafe.backend.Entity.OrderItem;
 import com.pucaocafe.backend.Repository.DeliveryZoneRepository;
 import com.pucaocafe.backend.Repository.OrderRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
+import jakarta.persistence.criteria.Predicate;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -41,6 +48,44 @@ public class OrderService {
         }
 
         return orderRepository.findAllByOrderByCreatedAtDesc();
+    }
+
+    // One page of orders for the staff/admin Orders tab, newest first
+    @Transactional(readOnly = true)
+    public Map<String, Object> getOrdersPage(
+            int page, int size, String status, String type, String search) {
+
+        int safePage = Math.max(page, 0);
+        int safeSize = Math.min(Math.max(size, 1), 100);
+
+        Specification<CafeOrder> spec = (root, query, cb) -> {
+            List<Predicate> rules = new ArrayList<>();
+            if (status != null && !status.isBlank() && !"All".equalsIgnoreCase(status)) {
+                rules.add(cb.equal(root.<String>get("status"), status));
+            }
+            if (type != null && !type.isBlank() && !type.startsWith("All")) {
+                rules.add(cb.equal(root.<String>get("fulfillmentType"), type));
+            }
+            if (search != null && !search.isBlank()) {
+                String like = "%" + search.trim().toLowerCase(Locale.ROOT) + "%";
+                rules.add(cb.or(
+                        cb.like(cb.lower(root.<String>get("orderCode")), like),
+                        cb.like(cb.lower(root.<String>get("customerName")), like)));
+            }
+            return cb.and(rules.toArray(new Predicate[0]));
+        };
+
+        Page<CafeOrder> result = orderRepository.findAll(
+                spec,
+                PageRequest.of(safePage, safeSize, Sort.by(Sort.Direction.DESC, "createdAt")));
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("content", result.getContent());
+        body.put("page", result.getNumber());
+        body.put("size", result.getSize());
+        body.put("totalElements", result.getTotalElements());
+        body.put("totalPages", result.getTotalPages());
+        return body;
     }
 
     @Transactional
