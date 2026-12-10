@@ -50,14 +50,17 @@ public class NotificationService {
         }
 
         createInAppNotification(resolvedCustomerId, customerTitle, customerMessage);
+        notifyStaff(staffTitle, staffMessage);
+    }
 
+    public void notifyStaff(String title, String message) {
         List<AppUser> staffUsers = userRepository.findByRoleInOrderByCreatedAtDesc(List.of("staff", "admin"))
                 .stream()
                 .filter(u -> Boolean.TRUE.equals(u.getIsActive()))
                 .toList();
 
         for (AppUser staff : staffUsers) {
-            createInAppNotification(staff.getId(), staffTitle, staffMessage);
+            createInAppNotification(staff.getId(), title, message);
         }
     }
 }

@@ -30,6 +30,18 @@ public class PaymentService {
         return paymentRepository.findAllByOrderBySubmittedAtDesc();
     }
 
+    // Customers only get the payments that belong to their own orders
+    public List<Payment> getPaymentsForCustomer(String email) {
+        List<Long> orderIDs = orderRepository.findByCustomerEmailOrderByCreatedAtDesc(email)
+                .stream()
+                .map(CafeOrder::getOrderID)
+                .toList();
+        if (orderIDs.isEmpty()) {
+            return List.of();
+        }
+        return paymentRepository.findByOrderIDInOrderBySubmittedAtDesc(orderIDs);
+    }
+
     public Payment submitPayment(Payment payment) {
         if (payment.getStatus() == null || payment.getStatus().isBlank()) {
             payment.setStatus("Pending");
@@ -40,12 +52,13 @@ public class PaymentService {
         notifyForPayment(
                 saved,
                 "Payment submitted",
-                "Payment reference " + saved.getReferenceNumber() + " (₱" + saved.getAmount() + ") is pending verification.",
+                "Payment reference " + saved.getReferenceNumber() + " (₱" + saved.getAmount()
+                        + ") is pending verification.",
                 "Payment submitted for verification",
                 "Reference " + saved.getReferenceNumber() + " (₱" + saved.getAmount() + ") was submitted.",
                 "Payment Submitted",
-                "A payment of ₱" + saved.getAmount() + " (Ref: " + saved.getReferenceNumber() + ") has been submitted for verification."
-        );
+                "A payment of ₱" + saved.getAmount() + " (Ref: " + saved.getReferenceNumber()
+                        + ") has been submitted for verification.");
 
         return saved;
     }
@@ -65,8 +78,8 @@ public class PaymentService {
                             "Payment marked " + status,
                             "Payment Ref " + saved.getReferenceNumber() + " was marked " + status + ".",
                             "Payment " + status,
-                            "Payment (Ref: " + saved.getReferenceNumber() + ", Amount: ₱" + saved.getAmount() + ") has been marked " + status + "."
-                    );
+                            "Payment (Ref: " + saved.getReferenceNumber() + ", Amount: ₱" + saved.getAmount()
+                                    + ") has been marked " + status + ".");
 
                     return ResponseEntity.ok(saved);
                 })
@@ -87,8 +100,8 @@ public class PaymentService {
                             "Payment refunded",
                             "Payment Ref " + saved.getReferenceNumber() + " (₱" + saved.getAmount() + ") was refunded.",
                             "Payment Refunded",
-                            "Payment (Ref: " + saved.getReferenceNumber() + ", Amount: ₱" + saved.getAmount() + ") has been refunded."
-                    );
+                            "Payment (Ref: " + saved.getReferenceNumber() + ", Amount: ₱" + saved.getAmount()
+                                    + ") has been refunded.");
 
                     return ResponseEntity.ok(saved);
                 })
@@ -116,7 +129,6 @@ public class PaymentService {
                 staffTitle + " (" + orderCode + ")",
                 staffMsg,
                 "Pucào Café — " + subjectPrefix + " (" + orderCode + ")",
-                bodyText + "\nOrder: " + orderCode
-        );
+                bodyText + "\nOrder: " + orderCode);
     }
 }

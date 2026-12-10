@@ -24,20 +24,46 @@ public class DeliveryZone {
     @Column(name = "is_active", nullable = false)
     private Boolean isActive = true;
 
-    public DeliveryZone() {}
+    public DeliveryZone() {
+    }
 
-    public Long getZoneID() { return zoneID; }
-    public void setZoneID(Long zoneID) { this.zoneID = zoneID; }
+    public Long getZoneID() {
+        return zoneID;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public void setZoneID(Long zoneID) {
+        this.zoneID = zoneID;
+    }
 
-    public BigDecimal getFee() { return fee; }
-    public void setFee(BigDecimal fee) { this.fee = fee; }
+    public String getName() {
+        return name;
+    }
 
-    public String getEstimatedTime() { return estimatedTime; }
-    public void setEstimatedTime(String estimatedTime) { this.estimatedTime = estimatedTime; }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    public Boolean getIsActive() { return isActive; }
-    public void setIsActive(Boolean isActive) { this.isActive = isActive; }
+    public BigDecimal getFee() {
+        return fee;
+    }
+
+    public void setFee(BigDecimal fee) {
+        this.fee = fee;
+    }
+
+    public String getEstimatedTime() {
+        return estimatedTime;
+    }
+
+    public void setEstimatedTime(String estimatedTime) {
+        this.estimatedTime = estimatedTime;
+    }
+
+    public Boolean getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(Boolean isActive) {
+        this.isActive = isActive;
+    }
 }

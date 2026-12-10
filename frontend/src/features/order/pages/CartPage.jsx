@@ -71,7 +71,7 @@ export function CartPage({ cart, setCart, go }) {
             {cart.map((item, index) => (
               <div className="cart-item" key={index}>
                 {item.imageURL ? (
-                  <img src={item.imageURL} alt={item.name} />
+                  <img src={item.imageURL} alt={item.name} loading="lazy" />
                 ) : (
                   <div
                     className="admin-product-placeholder"

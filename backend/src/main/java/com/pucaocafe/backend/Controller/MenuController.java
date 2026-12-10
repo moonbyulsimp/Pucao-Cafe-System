@@ -28,6 +28,16 @@ public class MenuController {
         return menuService.createCategory(category);
     }
 
+    @PutMapping("/categories/{id}")
+    public ResponseEntity<Category> updateCategory(@PathVariable Long id, @RequestBody Category updated) {
+        return menuService.updateCategory(id, updated);
+    }
+
+    @DeleteMapping("/categories/{id}")
+    public ResponseEntity<Void> deleteCategory(@PathVariable Long id) {
+        return menuService.deleteCategory(id);
+    }
+
     @GetMapping("/products")
     public List<Product> getProducts() {
         return menuService.getProducts();

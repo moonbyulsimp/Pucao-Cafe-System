@@ -24,8 +24,8 @@ export function SiteFooter() {
             <dd>0995 835 9703</dd>
           </div>
           <div>
-            <dt>Email</dt>
-            <dd>hello@pucao.ph</dd>
+            <dt>Facebook</dt>
+            <dd>https://www.facebook.com/p/Puc%C3%A0o-Caf%C3%A9-100064270022296/</dd>
           </div>
           <div>
             <dt>Address</dt>

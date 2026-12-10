@@ -6,7 +6,7 @@ export function ItemCard({ product, onAdd }) {
     <article className={`item-card ${!product.isAvailable ? 'sold-out' : ''}`}>
       {product.imageURL ? (
         <div className="item-img">
-          <img src={product.imageURL} alt={product.name} />
+          <img src={product.imageURL} alt={product.name} loading="lazy" />
           <StatusBadge>{product.isAvailable ? 'Available' : 'Unavailable'}</StatusBadge>
         </div>
       ) : (
