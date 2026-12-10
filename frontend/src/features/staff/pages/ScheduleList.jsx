@@ -4,14 +4,6 @@ import { OrderTable } from '../components/OrderTable'
 
 function matchesDate(order, selectedDate) {
   if (!selectedDate) return true
-  const target = new Date(`${selectedDate}T00:00:00`)
-  const formatted = target.toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
-  if (order.pickupDate && order.pickupDate === formatted) return true
   if (order.createdAt) {
     const d = new Date(order.createdAt)
     const yyyy = d.getFullYear()

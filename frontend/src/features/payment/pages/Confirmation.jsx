@@ -26,9 +26,7 @@ export function Confirmation({ order, reference, go }) {
             <>
               <div>
                 <span>Pickup schedule</span>
-                <b>
-                  {order?.pickupDate} · {order?.pickupSlot}
-                </b>
+                <b>{order?.pickupSlot || '—'}</b>
               </div>
               <div>
                 <span>Pickup at</span>

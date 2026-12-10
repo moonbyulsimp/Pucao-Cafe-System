@@ -1,13 +1,10 @@
--- Pucào Café - Supabase PostgreSQL Schema & Seed Data
-
-
 create table if not exists app_users (
   id bigserial primary key,
   full_name varchar(120) not null,
   email varchar(160) not null unique,
   contact_number varchar(40),
   password_hash varchar(255) not null,
-  role varchar(20) not null default 'customer', -- customer | staff | admin
+  role varchar(20) not null default 'customer',
   saved_address text,
   is_active boolean not null default true,
   created_at timestamptz not null default now()
@@ -47,8 +44,7 @@ create table if not exists orders (
   customer_name varchar(120) not null,
   customer_email varchar(160) not null,
   customer_phone varchar(40) not null,
-  fulfillment_type varchar(20) not null, -- Pickup | Delivery
-  pickup_date varchar(60),
+  fulfillment_type varchar(20) not null,
   pickup_slot varchar(30),
   delivery_address text,
   delivery_landmark varchar(160),
@@ -79,7 +75,7 @@ create table if not exists payments (
   order_id bigint not null references orders(order_id) on delete cascade,
   reference_number varchar(120) not null,
   amount numeric(10, 2) not null,
-  status varchar(30) not null default 'Pending', -- Pending | Successful | Failed | Refunded
+  status varchar(30) not null default 'Pending',
   submitted_at timestamptz not null default now(),
   verified_at timestamptz
 );

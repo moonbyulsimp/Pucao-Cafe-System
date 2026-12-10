@@ -1,47 +1,14 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Button, Icon } from '../../../components/ui/index'
 import { peso } from '../../../data/seed'
 import { TimeSlots } from '../components/TimeSlots'
 
-function getUpcomingPickupDates(days = 7) {
-  const dates = []
-  const currentDate = new Date()
-
-  for (let index = 0; index < days; index++) {
-    const date = new Date(
-      currentDate.getFullYear(),
-      currentDate.getMonth(),
-      currentDate.getDate() + index
-    )
-    const dayOfWeek = date.getDay()
-    const isClosed = dayOfWeek === 1 || dayOfWeek === 2
-    const label = date.toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    })
-
-    dates.push({
-      value: label,
-      label: isClosed ? `${label} — Closed` : label,
-      disabled: isClosed,
-    })
-  }
-
-  return dates
-}
-
 export function Checkout({ cart, go, zones, user, onPlaceOrder }) {
   const activeZones = zones.filter((zone) => zone.isActive !== false)
-  const pickupDates = useMemo(() => getUpcomingPickupDates(7), [])
-  const firstOpenDate =
-    pickupDates.find((date) => !date.disabled)?.value || pickupDates[0]?.value || ''
 
   const [type, setType] = useState('Pickup')
   const [zone, setZone] = useState(activeZones[0]?.name || 'Cebu City Center')
   const [slot, setSlot] = useState('2:00 PM')
-  const [pickupDate, setPickupDate] = useState(firstOpenDate)
   const [fullName, setFullName] = useState(user?.fullName || '')
   const [phone, setPhone] = useState(user?.contactNumber || '')
   const [email, setEmail] = useState(user?.email || '')
@@ -84,7 +51,6 @@ export function Checkout({ cart, go, zones, user, onPlaceOrder }) {
         customerPhone: phone.trim(),
         customerEmail: email.trim(),
         fulfillmentType: type,
-        pickupDate: type === 'Pickup' ? pickupDate : null,
         pickupSlot: type === 'Pickup' ? slot : null,
         deliveryAddress: type === 'Delivery' ? address.trim() : null,
         deliveryLandmark: type === 'Delivery' ? landmark.trim() : null,
@@ -259,14 +225,6 @@ export function Checkout({ cart, go, zones, user, onPlaceOrder }) {
                 <h2>Pickup schedule</h2>
                 <p>Open Wednesday to Sunday, 2:00 PM to 12:00 AM. Closed Monday and Tuesday.</p>
               </div>
-              <label>Pickup date</label>
-              <select value={pickupDate} onChange={(event) => setPickupDate(event.target.value)}>
-                {pickupDates.map((date) => (
-                  <option key={date.value} value={date.value} disabled={date.disabled}>
-                    {date.label}
-                  </option>
-                ))}
-              </select>
               <label>Pickup time</label>
               <TimeSlots value={slot} onChange={setSlot} />
             </section>
@@ -292,9 +250,7 @@ export function Checkout({ cart, go, zones, user, onPlaceOrder }) {
           {type === 'Pickup' ? (
             <div>
               <span>Pickup schedule</span>
-              <b>
-                {pickupDate} · {slot}
-              </b>
+              <b>{slot}</b>
             </div>
           ) : (
             <>
