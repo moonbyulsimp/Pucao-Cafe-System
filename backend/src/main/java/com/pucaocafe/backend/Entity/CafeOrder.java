@@ -2,6 +2,7 @@ package com.pucaocafe.backend.Entity;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ public class CafeOrder {
     @Column(name = "order_id")
     private Long orderID;
 
-    @Column(name = "order_code", nullable = false, unique = true, length = 30)
+    @Column(nullable = false, unique = true, length = 35)
     private String orderCode;
 
     @Column(name = "user_id")
@@ -32,7 +33,7 @@ public class CafeOrder {
     private String customerPhone;
 
     @Column(name = "fulfillment_type", nullable = false, length = 20)
-    private String fulfillmentType; // Pickup | Delivery
+    private String fulfillmentType;
 
     @Column(name = "pickup_date", length = 60)
     private String pickupDate;
