@@ -15,6 +15,7 @@ export function Icon({ name, size = 20 }) {
     logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
     box: 'm21 8-9 5-9-5 9-5 9 5ZM3 8v8l9 5 9-5V8M12 13v8',
     chevron: 'm9 18 6-6-6-6',
+    info: 'M12 16v-4M12 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
   }
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

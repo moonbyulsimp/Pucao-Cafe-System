@@ -234,3 +234,62 @@
     color: var(--muted);
     font-size: 10px;
 }
+
+.reference-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.reference-counter {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.payment-reminder {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #fff8e7;
+    border: 1px solid #eed9b3;
+    color: var(--brown-dark);
+    text-align: left;
+}
+
+.payment-reminder-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: #95631f;
+    display: inline-flex;
+}
+
+.payment-reminder-content {
+    min-width: 0;
+}
+
+.payment-reminder-content>strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: #95631f;
+    margin-bottom: 4px;
+}
+
+.payment-reminder-content p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink);
+}
+
+.payment-reminder-content p strong {
+    color: #95631f;
+    font-weight: 700;
+}

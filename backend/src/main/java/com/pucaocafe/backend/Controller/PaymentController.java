@@ -26,8 +26,12 @@ public class PaymentController {
     }
 
     @PostMapping
-    public Payment submitPayment(@RequestBody Payment payment) {
-        return paymentService.submitPayment(payment);
+    public ResponseEntity<?> submitPayment(@RequestBody Payment payment) {
+        try {
+            return ResponseEntity.ok(paymentService.submitPayment(payment));
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.badRequest().body(Map.of("error", ex.getMessage()));
+        }
     }
 
     @PatchMapping("/{id}/verify")
