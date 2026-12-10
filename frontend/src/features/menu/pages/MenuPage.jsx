@@ -1,10 +1,27 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Icon } from '../../../components/ui/index'
 import { ItemCard } from '../components/ItemCard'
 
-export function MenuPage({ products, categories, onSelect }) {
+export function MenuPage({ products, categories, onSelect, targetProduct, onTargetHandled }) {
   const [active, setActive] = useState('All')
   const [search, setSearch] = useState('')
+
+  useEffect(() => {
+    if (!targetProduct) return
+    const catName = categories.find((c) => c.categoryID === targetProduct.categoryID)?.name
+    if (catName) setActive(catName)
+    setSearch('')
+
+    const frameId = requestAnimationFrame(() => {
+      const el = document.getElementById(`menu-item-${targetProduct.productID}`)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }
+      onTargetHandled?.()
+    })
+
+    return () => cancelAnimationFrame(frameId)
+  }, [targetProduct, categories, onTargetHandled])
   const visible = products.filter(
     (p) =>
       (active === 'All' || categories.find((c) => c.categoryID === p.categoryID)?.name === active) &&

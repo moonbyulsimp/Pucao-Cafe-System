@@ -3,7 +3,10 @@ import { peso } from '../../../data/seed'
 
 export function ItemCard({ product, onAdd }) {
   return (
-    <article className={`item-card ${!product.isAvailable ? 'sold-out' : ''}`}>
+    <article
+      id={`menu-item-${product.productID}`}
+      className={`item-card ${!product.isAvailable ? 'sold-out' : ''}`}
+    >
       {product.imageURL ? (
         <div className="item-img">
           <img src={product.imageURL} alt={product.name} loading="lazy" />

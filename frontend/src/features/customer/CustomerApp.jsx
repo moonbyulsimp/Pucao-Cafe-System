@@ -55,6 +55,7 @@ export function CustomerApp({
 }) {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [preferredFulfillment, setPreferredFulfillment] = useState("Pickup");
+  const [menuTargetProduct, setMenuTargetProduct] = useState(null);
 
   const isGuest = role === "guest";
   const showChrome = !PAGES_WITHOUT_HEADER.includes(page);
@@ -75,6 +76,10 @@ export function CustomerApp({
         go={setPage}
         products={products}
         onSelectFulfillment={setPreferredFulfillment}
+        onSelectProduct={(product) => {
+          setMenuTargetProduct(product);
+          setPage("menu");
+        }}
       />
     ),
     menu: (
@@ -82,6 +87,8 @@ export function CustomerApp({
         products={products}
         categories={categories}
         onSelect={setSelectedProduct}
+        targetProduct={menuTargetProduct}
+        onTargetHandled={() => setMenuTargetProduct(null)}
       />
     ),
     cart: <CartPage cart={cart} setCart={setCart} go={setPage} />,

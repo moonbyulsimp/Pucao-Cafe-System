@@ -1,7 +1,7 @@
 import { Button, Icon } from '../../../components/ui/index'
 import { peso } from '../../../data/seed'
 
-export function Home({ go, products, onSelectFulfillment }) {
+export function Home({ go, products, onSelectFulfillment, onSelectProduct }) {
   const handleStartOrder = (fulfillmentType) => {
     onSelectFulfillment?.(fulfillmentType)
     go('menu')
@@ -77,7 +77,11 @@ export function Home({ go, products, onSelectFulfillment }) {
         </div>
         <div className="featured-grid">
           {featured.map((p) => (
-            <article key={p.productID} style={{ cursor: 'pointer' }} onClick={() => go('menu')}>
+            <article
+              key={p.productID}
+              style={{ cursor: 'pointer' }}
+              onClick={() => (onSelectProduct ? onSelectProduct(p) : go('menu'))}
+            >
               {p.imageURL ? (
                 <div className="item-img">
                   <img src={p.imageURL} alt={p.name} loading="lazy" />
