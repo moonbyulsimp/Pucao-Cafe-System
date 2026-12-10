@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button, Icon, Modal } from '../../../components/ui/index'
+import { FOOD_ADD_ONS, getDrinkAddOns } from '../../../data/drinkAddOns'
 import { peso } from '../../../data/seed'
 
 const FRIES_FLAVORS = ['Cheese', 'Sour Cream', 'BBQ']
@@ -15,24 +16,11 @@ export function CustomizeModal({ product, onClose, onAdd }) {
   const isFries = product.name.toLowerCase().includes('fries')
   const basePrice = Number(product.price)
 
-  const options = isDrink
-    ? [
-        { name: 'Espresso Shot', price: 30 },
-        { name: 'Syrup (pump)', price: 10 },
-      ]
-    : isFood
-      ? [
-          { name: 'Rice', price: 20 },
-          { name: 'French Fries', price: 60 },
-          { name: 'Waffle', price: 35 },
-          { name: 'Hashbrown', price: 35 },
-          { name: 'Sauce (pump)', price: 15 },
-        ]
-      : []
+  const options = isDrink ? getDrinkAddOns(product.name) : isFood ? FOOD_ADD_ONS : []
 
-  const optionTotal = options
-    .filter((option) => selectedOptions.includes(option.name))
-    .reduce((total, option) => total + option.price, 0)
+  const selectedOptionObjects = options.filter((option) => selectedOptions.includes(option.name))
+  const optionTotal = selectedOptionObjects.reduce((total, option) => total + option.price, 0)
+  const unitFinalPrice = basePrice + optionTotal
 
   function handleToggleOption(optionName) {
     setSelectedOptions((currentOptions) => {
@@ -62,7 +50,11 @@ export function CustomizeModal({ product, onClose, onAdd }) {
       price: basePrice,
       quantity,
       notes,
-      options: [...(isFries ? [flavor] : []), ...selectedOptions],
+      options: [
+        ...(isFries ? [flavor] : []),
+        ...selectedOptionObjects.map((option) => `${option.name} (+${peso(option.price)})`),
+      ],
+      selectedAddOns: selectedOptionObjects,
       optionTotal,
     })
   }
@@ -109,21 +101,51 @@ export function CustomizeModal({ product, onClose, onAdd }) {
       {options.length > 0 && (
         <>
           <h4 className="field-title">
-            Add something extra <span>Optional</span>
+            Add-Ons <span>Optional</span>
           </h4>
           <div className="option-list">
-            {options.map((option) => (
-              <label key={option.name}>
-                <input
-                  type="checkbox"
-                  checked={selectedOptions.includes(option.name)}
-                  onChange={() => handleToggleOption(option.name)}
-                />
-                <span>{option.name}</span>
-                <b>+{peso(option.price)}</b>
-              </label>
-            ))}
+            {options.map((option) => {
+              const checked = selectedOptions.includes(option.name)
+              return (
+                <label key={option.name} className={checked ? 'is-selected' : ''}>
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => handleToggleOption(option.name)}
+                  />
+                  <span>{option.name}</span>
+                  <b>+{peso(option.price)}</b>
+                </label>
+              )
+            })}
           </div>
+
+          {selectedOptionObjects.length > 0 && (
+            <div className="selected-addons-summary">
+              <div className="selected-addons-chips">
+                {selectedOptionObjects.map((option) => (
+                  <button
+                    type="button"
+                    key={option.name}
+                    className="addon-chip"
+                    onClick={() => handleToggleOption(option.name)}
+                    aria-label={`Remove ${option.name}`}
+                  >
+                    <span>
+                      {option.name} (+{peso(option.price)})
+                    </span>
+                    <Icon name="x" size={12} />
+                  </button>
+                ))}
+              </div>
+              <div className="addon-price-breakdown">
+                <span>
+                  Base {peso(basePrice)} + Add-ons {peso(optionTotal)}
+                </span>
+                <b>{peso(unitFinalPrice)} each</b>
+              </div>
+            </div>
+          )}
         </>
       )}
 
@@ -145,7 +167,7 @@ export function CustomizeModal({ product, onClose, onAdd }) {
           </button>
         </div>
         <Button onClick={handleAddToCart}>
-          Add to cart · {peso((basePrice + optionTotal) * quantity)}
+          Add to cart · {peso(unitFinalPrice * quantity)}
         </Button>
       </div>
     </Modal>

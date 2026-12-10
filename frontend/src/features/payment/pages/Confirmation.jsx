@@ -60,6 +60,7 @@ export function Confirmation({ order, reference, go }) {
             <p key={x}>
               <span>
                 {i.quantity}× {i.productName || i.name}
+                {i.optionsSummary && <small className="item-options-sub">{i.optionsSummary}</small>}
               </span>
               <b>{peso((Number(i.unitPrice || i.price) + Number(i.optionTotal || 0)) * i.quantity)}</b>
             </p>
