@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
 
 @RestController
 @RequestMapping("/api")
@@ -53,7 +55,19 @@ public class OrderController {
     }
 
     @GetMapping("/reports/summary")
-    public Map<String, Object> getReportSummary() {
-        return orderService.getReportSummary();
+    public Map<String, Object> getReportSummary(
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+            LocalDate startDate,
+
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+            LocalDate endDate) {
+
+        if (startDate == null && endDate == null) {
+            return orderService.getReportSummary();
+        }
+
+        return orderService.getReportSummary(startDate, endDate);
     }
 }
