@@ -35,7 +35,7 @@ export function OrderDetailModal({
   const prevStatus = prevStatuses[order.status]
   const fulfillmentDetails =
     order.fulfillmentType === 'Pickup'
-      ? `${order.pickupDate} · ${order.pickupSlot}`
+      ? order.pickupSlot || '—'
       : [
         order.deliveryAddress,
         order.deliveryLandmark && `Landmark: ${order.deliveryLandmark}`,

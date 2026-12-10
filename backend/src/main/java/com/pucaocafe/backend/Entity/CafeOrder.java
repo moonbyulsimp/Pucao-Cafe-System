@@ -35,9 +35,6 @@ public class CafeOrder {
     @Column(name = "fulfillment_type", nullable = false, length = 20)
     private String fulfillmentType;
 
-    @Column(name = "pickup_date", length = 60)
-    private String pickupDate;
-
     @Column(name = "pickup_slot", length = 30)
     private String pickupSlot;
 
@@ -132,14 +129,6 @@ public class CafeOrder {
 
     public void setFulfillmentType(String fulfillmentType) {
         this.fulfillmentType = fulfillmentType;
-    }
-
-    public String getPickupDate() {
-        return pickupDate;
-    }
-
-    public void setPickupDate(String pickupDate) {
-        this.pickupDate = pickupDate;
     }
 
     public String getPickupSlot() {

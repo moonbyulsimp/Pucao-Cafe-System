@@ -39,7 +39,7 @@ export function OrderTable({ orders, onSelect }) {
             <b>{order.fulfillmentType}</b>
             <small>
               {order.fulfillmentType === 'Pickup'
-                ? `${order.pickupDate} · ${order.pickupSlot}`
+                ? order.pickupSlot || '—'
                 : order.deliveryZone || order.deliveryAddress}
             </small>
           </span>

@@ -78,7 +78,7 @@ export function MyOrders({ orders, go, onTrack, onRetryPayment, onCancelOrder })
                   </small>
                   {order.fulfillmentType === 'Pickup' ? (
                     <span>
-                      {order.pickupDate} · {order.pickupSlot}
+                      {order.pickupSlot || '—'}
                     </span>
                   ) : (
                     <span className="order-delivery-details">

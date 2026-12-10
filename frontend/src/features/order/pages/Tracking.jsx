@@ -35,7 +35,7 @@ export function Tracking({ order, go }) {
   const currentStepIndex = steps.indexOf(order.status)
   const fulfillmentDetails =
     order.fulfillmentType === 'Pickup'
-      ? `${order.pickupDate} · ${order.pickupSlot}`
+      ? order.pickupSlot || '—'
       : order.deliveryAddress
   const cancellationMessage = order.cancellationReason
     ? `Reason: ${order.cancellationReason}`
