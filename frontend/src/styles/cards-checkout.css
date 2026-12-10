@@ -281,6 +281,21 @@
     gap: 10px;
     margin: 0;
     border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.option-list label:hover {
+    background: #fffcf5;
+}
+
+.option-list label.is-selected {
+    background: var(--cream);
+}
+
+.option-list label.is-selected span {
+    font-weight: 700;
+    color: var(--brown-dark);
 }
 
 .option-list label:last-child {
@@ -289,10 +304,71 @@
 
 .option-list input {
     width: auto;
+    accent-color: var(--brown);
 }
 
 .option-list span {
     flex: 1;
+}
+
+.selected-addons-summary {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #faf5ed;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.selected-addons-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.addon-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid #d9cbbd;
+    background: white;
+    color: var(--brown-dark);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+
+.addon-chip:hover {
+    background: #faeae7;
+    border-color: #e6beb7;
+    color: var(--red);
+}
+
+.addon-price-breakdown {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.addon-price-breakdown b {
+    color: var(--brown-dark);
+}
+
+.item-options-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-weight: 400;
 }
 
 .modal-foot {

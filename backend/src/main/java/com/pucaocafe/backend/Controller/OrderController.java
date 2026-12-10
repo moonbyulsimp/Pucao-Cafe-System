@@ -25,6 +25,16 @@ public class OrderController {
         return orderService.getOrders(email);
     }
 
+    @GetMapping("/orders/paged")
+    public Map<String, Object> getOrdersPage(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) String type,
+            @RequestParam(required = false) String search) {
+        return orderService.getOrdersPage(page, size, status, type, search);
+    }
+
     @PostMapping("/orders")
     public CafeOrder createOrder(@RequestBody CafeOrder order) {
         return orderService.createOrder(order);

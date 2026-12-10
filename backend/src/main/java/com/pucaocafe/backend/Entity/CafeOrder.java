@@ -2,6 +2,7 @@ package com.pucaocafe.backend.Entity;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import org.hibernate.annotations.BatchSize;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
@@ -70,6 +71,7 @@ public class CafeOrder {
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     @JsonManagedReference
+    @BatchSize(size = 100)
     private List<OrderItem> items = new ArrayList<>();
 
     public CafeOrder() {

@@ -92,6 +92,9 @@ export function Tracking({ order, go }) {
             <div key={index}>
               <span>
                 {item.quantity}× {item.productName || item.name}
+                {item.optionsSummary && (
+                  <small className="item-options-sub">{item.optionsSummary}</small>
+                )}
               </span>
               <b>
                 {peso(

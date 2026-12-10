@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button, Icon, Modal, StatusBadge } from '../../../components/ui/index'
+import { ALL_DRINK_ADD_ONS, FOOD_ADD_ONS } from '../../../data/drinkAddOns'
 import { peso } from '../../../data/seed'
 
 const MAX_RAW_FILE_BYTES = 5 * 1024 * 1024
@@ -236,18 +237,10 @@ export function MenuManagement({ products, categories, onSaveProduct, onArchiveP
             </div>
           </div>
           <div className="status-counts">
-            {[
-              ['Espresso Shot', 30],
-              ['Syrup (pump)', 10],
-              ['Rice', 20],
-              ['French Fries', 60],
-              ['Waffle', 35],
-              ['Hashbrown', 35],
-              ['Sauce (pump)', 15],
-            ].map(([optName, optPrice]) => (
-              <div key={optName}>
-                <b>{optName}</b>
-                <span>+{peso(optPrice)}</span>
+            {[...ALL_DRINK_ADD_ONS, ...FOOD_ADD_ONS].map((opt) => (
+              <div key={opt.name}>
+                <b>{opt.name}</b>
+                <span>+{peso(opt.price)}</span>
               </div>
             ))}
           </div>
