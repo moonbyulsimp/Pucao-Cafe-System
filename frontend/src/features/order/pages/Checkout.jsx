@@ -3,10 +3,10 @@ import { Button, Icon } from '../../../components/ui/index'
 import { peso } from '../../../data/seed'
 import { TimeSlots } from '../components/TimeSlots'
 
-export function Checkout({ cart, go, zones, user, onPlaceOrder }) {
+export function Checkout({ cart, go, zones, user, defaultFulfillment = 'Pickup', onPlaceOrder }) {
   const activeZones = zones.filter((zone) => zone.isActive !== false)
 
-  const [type, setType] = useState('Pickup')
+  const [type, setType] = useState(defaultFulfillment)
   const [zone, setZone] = useState(activeZones[0]?.name || 'Cebu City Center')
   const [slot, setSlot] = useState('2:00 PM')
   const [fullName, setFullName] = useState(user?.fullName || '')
