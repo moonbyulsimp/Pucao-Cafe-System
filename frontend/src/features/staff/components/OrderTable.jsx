@@ -13,7 +13,23 @@ export function OrderTable({ orders, onSelect }) {
         <span />
       </div>
       {orders.map((order) => (
-        <div className="table-row" key={order.orderID || order.orderCode}>
+        <div
+          className={`table-row${onSelect ? ' is-clickable' : ''}`}
+          key={order.orderID || order.orderCode}
+          role={onSelect ? 'button' : undefined}
+          tabIndex={onSelect ? 0 : undefined}
+          onClick={onSelect ? () => onSelect(order) : undefined}
+          onKeyDown={
+            onSelect
+              ? (e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    onSelect(order)
+                  }
+                }
+              : undefined
+          }
+        >
           <span data-label="Order">
             <b>{order.orderCode}</b>
             <small>Payment: {order.paymentStatus || 'Pending'}</small>
@@ -34,9 +50,9 @@ export function OrderTable({ orders, onSelect }) {
             <StatusBadge>{order.status}</StatusBadge>
           </span>
           <span>
-            <button className="icon-btn" onClick={() => onSelect?.(order)}>
+            <span className="icon-btn" aria-hidden="true">
               <Icon name="chevron" />
-            </button>
+            </span>
           </span>
         </div>
       ))}
