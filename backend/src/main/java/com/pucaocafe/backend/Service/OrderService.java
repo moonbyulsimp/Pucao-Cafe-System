@@ -162,11 +162,8 @@ public class OrderService {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    
-// Generate the default monthly report.
 public Map<String, Object> getReportSummary() {
 
-    // Use the current month in Philippine time.
     LocalDate today = LocalDate.now(ZoneId.of("Asia/Manila"));
     YearMonth currentMonth = YearMonth.from(today);
 

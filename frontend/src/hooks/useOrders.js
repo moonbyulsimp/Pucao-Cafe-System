@@ -170,17 +170,7 @@ export function useOrders(user) {
       })),
     }
 
-    let created
-    try {
-      created = await api.createOrder(orderPayload)
-    } catch {
-      created = {
-        ...orderPayload,
-        orderID: Date.now(),
-        orderCode: `PC-${String(orders.length + 1).padStart(4, '0')}`,
-        createdAt: new Date().toISOString(),
-      }
-    }
+    const created = await api.createOrder(orderPayload)
 
     const enriched = { ...created, estimate: checkoutPayload.estimate, paymentStatus: 'Pending' }
     setOrders((prev) => [enriched, ...prev])
@@ -205,12 +195,7 @@ export function useOrders(user) {
 
   const submitPayment = async (order, refNumber) => {
     const payload = { orderID: order.orderID, referenceNumber: refNumber, amount: order.total, status: 'Pending' }
-    let created
-    try {
-      created = await api.submitPayment(payload)
-    } catch {
-      created = { ...payload, paymentID: Date.now(), submittedAt: new Date().toISOString() }
-    }
+    const created = await api.submitPayment(payload)
     setPayments((prev) => [created, ...prev])
     refresh()
   }

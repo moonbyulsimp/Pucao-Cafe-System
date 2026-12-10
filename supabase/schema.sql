@@ -42,7 +42,7 @@ create table if not exists delivery_zones (
 
 create table if not exists orders (
   order_id bigserial primary key,
-  order_code varchar(30) not null unique,
+  order_code varchar(35) not null unique,
   user_id bigint references app_users(id) on delete set null,
   customer_name varchar(120) not null,
   customer_email varchar(160) not null,
