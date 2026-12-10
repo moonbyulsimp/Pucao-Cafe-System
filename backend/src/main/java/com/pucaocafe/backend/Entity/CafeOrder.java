@@ -2,6 +2,7 @@ package com.pucaocafe.backend.Entity;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ public class CafeOrder {
     @Column(name = "order_id")
     private Long orderID;
 
-    @Column(name = "order_code", nullable = false, unique = true, length = 30)
+    @Column(nullable = false, unique = true, length = 35)
     private String orderCode;
 
     @Column(name = "user_id")
@@ -32,7 +33,7 @@ public class CafeOrder {
     private String customerPhone;
 
     @Column(name = "fulfillment_type", nullable = false, length = 20)
-    private String fulfillmentType; // Pickup | Delivery
+    private String fulfillmentType;
 
     @Column(name = "pickup_date", length = 60)
     private String pickupDate;
@@ -74,66 +75,165 @@ public class CafeOrder {
     @JsonManagedReference
     private List<OrderItem> items = new ArrayList<>();
 
-    public CafeOrder() {}
+    public CafeOrder() {
+    }
 
-    public Long getOrderID() { return orderID; }
-    public void setOrderID(Long orderID) { this.orderID = orderID; }
+    public Long getOrderID() {
+        return orderID;
+    }
 
-    public String getOrderCode() { return orderCode; }
-    public void setOrderCode(String orderCode) { this.orderCode = orderCode; }
+    public void setOrderID(Long orderID) {
+        this.orderID = orderID;
+    }
 
-    public Long getUserID() { return userID; }
-    public void setUserID(Long userID) { this.userID = userID; }
+    public String getOrderCode() {
+        return orderCode;
+    }
 
-    public String getCustomerName() { return customerName; }
-    public void setCustomerName(String customerName) { this.customerName = customerName; }
+    public void setOrderCode(String orderCode) {
+        this.orderCode = orderCode;
+    }
 
-    public String getCustomerEmail() { return customerEmail; }
-    public void setCustomerEmail(String customerEmail) { this.customerEmail = customerEmail; }
+    public Long getUserID() {
+        return userID;
+    }
 
-    public String getCustomerPhone() { return customerPhone; }
-    public void setCustomerPhone(String customerPhone) { this.customerPhone = customerPhone; }
+    public void setUserID(Long userID) {
+        this.userID = userID;
+    }
 
-    public String getFulfillmentType() { return fulfillmentType; }
-    public void setFulfillmentType(String fulfillmentType) { this.fulfillmentType = fulfillmentType; }
+    public String getCustomerName() {
+        return customerName;
+    }
 
-    public String getPickupDate() { return pickupDate; }
-    public void setPickupDate(String pickupDate) { this.pickupDate = pickupDate; }
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
 
-    public String getPickupSlot() { return pickupSlot; }
-    public void setPickupSlot(String pickupSlot) { this.pickupSlot = pickupSlot; }
+    public String getCustomerEmail() {
+        return customerEmail;
+    }
 
-    public String getDeliveryAddress() { return deliveryAddress; }
-    public void setDeliveryAddress(String deliveryAddress) { this.deliveryAddress = deliveryAddress; }
+    public void setCustomerEmail(String customerEmail) {
+        this.customerEmail = customerEmail;
+    }
 
-    public String getDeliveryLandmark() { return deliveryLandmark; }
-    public void setDeliveryLandmark(String deliveryLandmark) { this.deliveryLandmark = deliveryLandmark; }
+    public String getCustomerPhone() {
+        return customerPhone;
+    }
 
-    public String getDeliveryZone() { return deliveryZone; }
-    public void setDeliveryZone(String deliveryZone) { this.deliveryZone = deliveryZone; }
+    public void setCustomerPhone(String customerPhone) {
+        this.customerPhone = customerPhone;
+    }
 
-    public String getDeliveryInstructions() { return deliveryInstructions; }
-    public void setDeliveryInstructions(String deliveryInstructions) { this.deliveryInstructions = deliveryInstructions; }
+    public String getFulfillmentType() {
+        return fulfillmentType;
+    }
 
-    public BigDecimal getDeliveryFee() { return deliveryFee; }
-    public void setDeliveryFee(BigDecimal deliveryFee) { this.deliveryFee = deliveryFee; }
+    public void setFulfillmentType(String fulfillmentType) {
+        this.fulfillmentType = fulfillmentType;
+    }
 
-    public BigDecimal getSubtotal() { return subtotal; }
-    public void setSubtotal(BigDecimal subtotal) { this.subtotal = subtotal; }
+    public String getPickupDate() {
+        return pickupDate;
+    }
 
-    public BigDecimal getTotal() { return total; }
-    public void setTotal(BigDecimal total) { this.total = total; }
+    public void setPickupDate(String pickupDate) {
+        this.pickupDate = pickupDate;
+    }
 
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public String getPickupSlot() {
+        return pickupSlot;
+    }
 
-    public String getCancellationReason() { return cancellationReason; }
-    public void setCancellationReason(String cancellationReason) { this.cancellationReason = cancellationReason; }
+    public void setPickupSlot(String pickupSlot) {
+        this.pickupSlot = pickupSlot;
+    }
 
-    public OffsetDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(OffsetDateTime createdAt) { this.createdAt = createdAt; }
+    public String getDeliveryAddress() {
+        return deliveryAddress;
+    }
 
-    public List<OrderItem> getItems() { return items; }
+    public void setDeliveryAddress(String deliveryAddress) {
+        this.deliveryAddress = deliveryAddress;
+    }
+
+    public String getDeliveryLandmark() {
+        return deliveryLandmark;
+    }
+
+    public void setDeliveryLandmark(String deliveryLandmark) {
+        this.deliveryLandmark = deliveryLandmark;
+    }
+
+    public String getDeliveryZone() {
+        return deliveryZone;
+    }
+
+    public void setDeliveryZone(String deliveryZone) {
+        this.deliveryZone = deliveryZone;
+    }
+
+    public String getDeliveryInstructions() {
+        return deliveryInstructions;
+    }
+
+    public void setDeliveryInstructions(String deliveryInstructions) {
+        this.deliveryInstructions = deliveryInstructions;
+    }
+
+    public BigDecimal getDeliveryFee() {
+        return deliveryFee;
+    }
+
+    public void setDeliveryFee(BigDecimal deliveryFee) {
+        this.deliveryFee = deliveryFee;
+    }
+
+    public BigDecimal getSubtotal() {
+        return subtotal;
+    }
+
+    public void setSubtotal(BigDecimal subtotal) {
+        this.subtotal = subtotal;
+    }
+
+    public BigDecimal getTotal() {
+        return total;
+    }
+
+    public void setTotal(BigDecimal total) {
+        this.total = total;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getCancellationReason() {
+        return cancellationReason;
+    }
+
+    public void setCancellationReason(String cancellationReason) {
+        this.cancellationReason = cancellationReason;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public List<OrderItem> getItems() {
+        return items;
+    }
+
     public void setItems(List<OrderItem> items) {
         this.items.clear();
         if (items != null) {
