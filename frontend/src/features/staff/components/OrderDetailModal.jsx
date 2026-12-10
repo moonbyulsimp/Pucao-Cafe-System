@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button, Icon, Modal, StatusBadge } from '../../../components/ui/index'
 import { peso } from '../../../data/seed'
+import { SwipeActionButton } from './SwipeActionButton'
 
 export function OrderDetailModal({
   order,
@@ -10,6 +11,7 @@ export function OrderDetailModal({
   onOrderUpdated,
 }) {
   const [reason, setReason] = useState('')
+  const [isUpdating, setIsUpdating] = useState(false)
 
   if (!order) return null
 
@@ -21,7 +23,16 @@ export function OrderDetailModal({
     'Out for Delivery': 'Completed',
   }
 
+  const prevStatuses = {
+    Confirmed: 'Pending',
+    Preparing: 'Confirmed',
+    'Ready for Pickup': 'Preparing',
+    'Out for Delivery': 'Preparing',
+    Completed: order.fulfillmentType === 'Delivery' ? 'Out for Delivery' : 'Ready for Pickup',
+  }
+
   const nextStatus = nextStatuses[order.status]
+  const prevStatus = prevStatuses[order.status]
   const fulfillmentDetails =
     order.fulfillmentType === 'Pickup'
       ? `${order.pickupDate} · ${order.pickupSlot}`
@@ -34,10 +45,27 @@ export function OrderDetailModal({
         .join(' · ')
 
   async function handleAdvanceStatus() {
-    if (!nextStatus || !onUpdateStatus) return
+    if (!nextStatus || !onUpdateStatus || isUpdating) return
 
-    await onUpdateStatus(order.orderID, nextStatus)
-    onOrderUpdated?.({ ...order, status: nextStatus })
+    setIsUpdating(true)
+    try {
+      await onUpdateStatus(order.orderID, nextStatus)
+      onOrderUpdated?.({ ...order, status: nextStatus })
+    } finally {
+      setIsUpdating(false)
+    }
+  }
+
+  async function handleUndoStatus() {
+    if (!prevStatus || !onUpdateStatus || isUpdating) return
+
+    setIsUpdating(true)
+    try {
+      await onUpdateStatus(order.orderID, prevStatus)
+      onOrderUpdated?.({ ...order, status: prevStatus })
+    } finally {
+      setIsUpdating(false)
+    }
   }
 
   async function handleCancelOrder() {
@@ -111,7 +139,7 @@ export function OrderDetailModal({
           <span />
         )}
 
-        {onUpdateStatus && nextStatus && (
+        {onUpdateStatus && (nextStatus || prevStatus) && order.status !== 'Cancelled' && (
           <div className="advance-action">
             {order.status === 'Pending' && order.paymentStatus !== 'Successful' && (
               <>
@@ -127,13 +155,16 @@ export function OrderDetailModal({
                 )}
               </>
             )}
-            <Button
+            <SwipeActionButton
+              advanceLabel={order.status === 'Pending' ? 'Accept Order' : nextStatus}
+              undoLabel={prevStatus ? 'Undo' : ''}
+              canAdvance={Boolean(nextStatus)}
+              canUndo={Boolean(prevStatus)}
               disabled={order.status === 'Pending' && order.paymentStatus !== 'Successful'}
-              onClick={handleAdvanceStatus}
-            >
-              {order.status === 'Pending' ? 'Accept Order' : `Mark ${nextStatus}`}{' '}
-              <Icon name="arrow" />
-            </Button>
+              busy={isUpdating}
+              onAdvance={handleAdvanceStatus}
+              onUndo={handleUndoStatus}
+            />
           </div>
         )}
       </div>
