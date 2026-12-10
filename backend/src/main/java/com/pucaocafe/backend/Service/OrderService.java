@@ -14,6 +14,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.YearMonth;
+import java.time.ZoneId;
 
 @Service
 public class OrderService {
@@ -158,9 +162,44 @@ public class OrderService {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    public Map<String, Object> getReportSummary() {
+    
+// Generate the default monthly report.
+public Map<String, Object> getReportSummary() {
 
-        List<CafeOrder> all = orderRepository.findAll();
+    // Use the current month in Philippine time.
+    LocalDate today = LocalDate.now(ZoneId.of("Asia/Manila"));
+    YearMonth currentMonth = YearMonth.from(today);
+
+    LocalDate startDate = currentMonth.atDay(1);
+    LocalDate endDate = currentMonth.atEndOfMonth();
+
+    return getReportSummary(startDate, endDate);
+}
+
+    public Map<String, Object> getReportSummary(
+            LocalDate startDate,
+            LocalDate endDate) {
+
+        if (startDate == null || endDate == null) {
+            throw new IllegalArgumentException(
+                    "Both start date and end date are required."
+            );
+        }
+
+        if (startDate.isAfter(endDate)) {
+            throw new IllegalArgumentException(
+                    "Start date cannot be after end date."
+            );
+        }
+
+        LocalDateTime start = startDate.atStartOfDay();
+        LocalDateTime end = endDate.plusDays(1).atStartOfDay();
+
+        List<CafeOrder> all = orderRepository
+                .findByCreatedAtGreaterThanEqualAndCreatedAtLessThanOrderByCreatedAtDesc(
+                        start,
+                        end
+                );
 
         BigDecimal totalSales = all.stream()
                 .filter(order ->
@@ -179,9 +218,12 @@ public class OrderService {
                 .count();
 
         return Map.of(
+                "startDate", startDate.toString(),
+                "endDate", endDate.toString(),
                 "totalSales", totalSales,
                 "orderCount", all.size(),
                 "pickupCount", pickupCount,
-                "deliveryCount", deliveryCount);
+                "deliveryCount", deliveryCount
+        );
     }
 }
