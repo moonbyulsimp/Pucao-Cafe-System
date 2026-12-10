@@ -54,6 +54,7 @@ export function CustomerApp({
   logout,
 }) {
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [preferredFulfillment, setPreferredFulfillment] = useState("Pickup");
 
   const isGuest = role === "guest";
   const showChrome = !PAGES_WITHOUT_HEADER.includes(page);
@@ -69,7 +70,13 @@ export function CustomerApp({
     : customerOrders[0];
 
   const screens = {
-    home: <Home go={setPage} products={products} />,
+    home: (
+      <Home
+        go={setPage}
+        products={products}
+        onSelectFulfillment={setPreferredFulfillment}
+      />
+    ),
     menu: (
       <MenuPage
         products={products}
@@ -86,6 +93,7 @@ export function CustomerApp({
         go={setPage}
         zones={zones}
         user={user}
+        defaultFulfillment={preferredFulfillment}
         onPlaceOrder={onPlaceOrder}
       />
     ),

@@ -1,7 +1,11 @@
 import { Button, Icon } from '../../../components/ui/index'
 import { peso } from '../../../data/seed'
 
-export function Home({ go, products }) {
+export function Home({ go, products, onSelectFulfillment }) {
+  const handleStartOrder = (fulfillmentType) => {
+    onSelectFulfillment?.(fulfillmentType)
+    go('menu')
+  }
   const featured = products.filter((p) => ['Spanish Latte', 'Matcha Latte', 'Waffle'].includes(p.name))
   return (
     <div className="customer-page home-page">
@@ -41,7 +45,7 @@ export function Home({ go, products }) {
             <div>
               <h3>Pickup</h3>
               <p>Order ahead, choose a time, and collect from Pucào in Cebu City.</p>
-              <button onClick={() => go('menu')}>
+              <button onClick={() => handleStartOrder('Pickup')}>
                 Order for pickup <Icon name="arrow" size={16} />
               </button>
             </div>
@@ -53,7 +57,7 @@ export function Home({ go, products }) {
             <div>
               <h3>Delivery</h3>
               <p>Available within Cebu City, with a clear delivery estimate for your area.</p>
-              <button onClick={() => go('menu')}>
+              <button onClick={() => handleStartOrder('Delivery')}>
                 Order for delivery <Icon name="arrow" size={16} />
               </button>
             </div>
