@@ -261,6 +261,20 @@
   background: #fffbf4;
 }
 
+.table-row.is-clickable {
+  cursor: pointer;
+}
+
+.table-row.is-clickable:hover .icon-btn,
+.table-row.is-clickable:focus-visible .icon-btn {
+  background: #6f4e370d;
+}
+
+.table-row.is-clickable:focus-visible {
+  outline: 2px solid var(--brown);
+  outline-offset: -2px;
+}
+
 .table-head {
   background: #faf7f2;
   color: var(--muted);

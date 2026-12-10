@@ -22,7 +22,8 @@ public class NotificationService {
     }
 
     public void createInAppNotification(Long userId, String title, String message) {
-        if (userId == null) return;
+        if (userId == null)
+            return;
         AppNotification n = new AppNotification();
         n.setUserID(userId);
         n.setTitle(title);
