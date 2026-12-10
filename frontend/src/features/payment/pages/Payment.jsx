@@ -6,12 +6,16 @@ import { peso } from '../../../data/seed'
 export function Payment({ order, go, onSubmitPayment }) {
   const [reference, setReference] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
 
   const handleSubmit = async () => {
     setSubmitting(true)
+    setError('')
     try {
       await onSubmitPayment(order, reference.trim())
       go('payment-waiting')
+    } catch (err) {
+      setError(err?.message || 'Unable to submit payment right now. Please try again.')
     } finally {
       setSubmitting(false)
     }
@@ -59,6 +63,8 @@ export function Payment({ order, go, onSubmitPayment }) {
           onChange={(e) => setReference(e.target.value)}
           placeholder="Enter payment reference"
         />
+
+        {error && <p className="error-note">{error}</p>}
 
         <Button
           disabled={!reference.trim() || submitting}

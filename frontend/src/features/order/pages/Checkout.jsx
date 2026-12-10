@@ -51,6 +51,7 @@ export function Checkout({ cart, go, zones, user, onPlaceOrder }) {
   const [landmark, setLandmark] = useState('')
   const [instructions, setInstructions] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
 
   const selectedZone = activeZones.find((zoneItem) => zoneItem.name === zone) || activeZones[0]
   const subtotal = cart.reduce(
@@ -75,6 +76,7 @@ export function Checkout({ cart, go, zones, user, onPlaceOrder }) {
 
   const handleConfirm = async () => {
     setSubmitting(true)
+    setError('')
 
     try {
       await onPlaceOrder({
@@ -93,6 +95,8 @@ export function Checkout({ cart, go, zones, user, onPlaceOrder }) {
         total: subtotal + deliveryFee,
         estimate: selectedZone?.estimatedTime || '30–45 minutes',
       })
+    } catch (err) {
+      setError(err?.message || 'Unable to place your order right now. Please try again.')
     } finally {
       setSubmitting(false)
     }
@@ -316,6 +320,7 @@ export function Checkout({ cart, go, zones, user, onPlaceOrder }) {
             <span>Total</span>
             <b>{peso(subtotal + deliveryFee)}</b>
           </div>
+          {error && <p className="error-note">{error}</p>}
           <Button
             disabled={isAddressBlocked || !cart.length || missingContactDetails || submitting}
             className="w-full"

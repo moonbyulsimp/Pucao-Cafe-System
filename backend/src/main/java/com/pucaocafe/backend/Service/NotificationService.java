@@ -6,6 +6,7 @@ import com.pucaocafe.backend.Repository.NotificationRepository;
 import com.pucaocafe.backend.Repository.UserRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -21,15 +22,19 @@ public class NotificationService {
         this.userRepository = userRepository;
     }
 
-    public void createInAppNotification(Long userId, String title, String message) {
-        if (userId == null)
-            return;
+    private AppNotification buildNotification(Long userId, String title, String message) {
         AppNotification n = new AppNotification();
         n.setUserID(userId);
         n.setTitle(title);
         n.setMessage(message);
         n.setIsRead(false);
-        notificationRepository.save(n);
+        return n;
+    }
+
+    public void createInAppNotification(Long userId, String title, String message) {
+        if (userId == null)
+            return;
+        notificationRepository.save(buildNotification(userId, title, message));
     }
 
     public void notifyCustomerAndStaff(
@@ -49,18 +54,36 @@ public class NotificationService {
                     .orElse(null);
         }
 
-        createInAppNotification(resolvedCustomerId, customerTitle, customerMessage);
-        notifyStaff(staffTitle, staffMessage);
-    }
+        List<AppNotification> batch = new ArrayList<>();
+        if (resolvedCustomerId != null) {
+            batch.add(buildNotification(resolvedCustomerId, customerTitle, customerMessage));
+        }
 
-    public void notifyStaff(String title, String message) {
         List<AppUser> staffUsers = userRepository.findByRoleInOrderByCreatedAtDesc(List.of("staff", "admin"))
                 .stream()
                 .filter(u -> Boolean.TRUE.equals(u.getIsActive()))
                 .toList();
 
         for (AppUser staff : staffUsers) {
-            createInAppNotification(staff.getId(), title, message);
+            if (staff.getId() != null) {
+                batch.add(buildNotification(staff.getId(), staffTitle, staffMessage));
+            }
+        }
+
+        if (!batch.isEmpty()) {
+            notificationRepository.saveAll(batch);
+        }
+    }
+
+    public void notifyStaff(String title, String message) {
+        List<AppNotification> batch = userRepository.findByRoleInOrderByCreatedAtDesc(List.of("staff", "admin"))
+                .stream()
+                .filter(u -> Boolean.TRUE.equals(u.getIsActive()) && u.getId() != null)
+                .map(staff -> buildNotification(staff.getId(), title, message))
+                .toList();
+
+        if (!batch.isEmpty()) {
+            notificationRepository.saveAll(batch);
         }
     }
 }
