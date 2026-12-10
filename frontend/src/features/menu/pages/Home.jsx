@@ -18,7 +18,7 @@ export function Home({ go, products }) {
             Explore the menu <Icon name="arrow" />
           </Button>
         </div>
-        <img src="/pucao-hero.png" alt="Pucao Cafe" />
+        <img src="/pucao-hero.webp" alt="Pucao Cafe" />
         <div className="hero-hours">
           <Icon name="clock" />
           <span>
@@ -76,7 +76,7 @@ export function Home({ go, products }) {
             <article key={p.productID} style={{ cursor: 'pointer' }} onClick={() => go('menu')}>
               {p.imageURL ? (
                 <div className="item-img">
-                  <img src={p.imageURL} alt={p.name} />
+                  <img src={p.imageURL} alt={p.name} loading="lazy" />
                 </div>
               ) : (
                 <div className="product-placeholder">

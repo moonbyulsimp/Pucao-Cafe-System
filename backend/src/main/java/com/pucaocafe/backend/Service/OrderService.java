@@ -70,8 +70,7 @@ public class OrderService {
                 "Order %s (%s) — ₱%s",
                 saved.getOrderCode(),
                 saved.getFulfillmentType(),
-                saved.getTotal()
-        );
+                saved.getTotal());
 
         notificationService.notifyCustomerAndStaff(
                 saved.getUserID(),
@@ -79,14 +78,9 @@ public class OrderService {
                 "Order " + saved.getOrderCode() + " placed",
                 "Your order has been placed. Submit your QR payment reference to begin verification.",
                 "New order " + saved.getOrderCode(),
-                saved.getCustomerName() + " placed a "
-                        + saved.getFulfillmentType() + " order (₱"
-                        + saved.getTotal() + ").",
+                saved.getCustomerName() + " placed a " + saved.getFulfillmentType() + " order (₱" + saved.getTotal() + ").",
                 "Pucào Café — Order " + saved.getOrderCode() + " Placed",
-                "Hello " + saved.getCustomerName() + ",\n\n"
-                        + summary
-                        + " has been placed.\n\n"
-                        + "Thank you for ordering with Pucào Café!"
+                "Hello " + saved.getCustomerName() + ",\n\n" + summary + " has been placed.\n\nThank you for ordering with Pucào Café!"
         );
 
         return saved;
@@ -110,12 +104,9 @@ public class OrderService {
                     }
 
                     CafeOrder saved = orderRepository.save(existing);
-
-                    String reasonSuffix =
-                            (saved.getCancellationReason() != null
-                                    && !saved.getCancellationReason().isBlank())
-                                    ? " Reason: " + saved.getCancellationReason()
-                                    : "";
+                    String reasonSuffix = (saved.getCancellationReason() != null && !saved.getCancellationReason().isBlank())
+                            ? " Reason: " + saved.getCancellationReason()
+                            : "";
 
                     notificationService.notifyCustomerAndStaff(
                             saved.getUserID(),
@@ -125,17 +116,10 @@ public class OrderService {
                             "Your order status was updated to "
                                     + saved.getStatus() + "." + reasonSuffix,
                             "Order " + saved.getOrderCode() + " updated",
-                            saved.getOrderCode() + " ("
-                                    + saved.getCustomerName()
-                                    + ") is now " + saved.getStatus()
-                                    + "." + reasonSuffix,
-                            "Pucào Café — Order " + saved.getOrderCode()
-                                    + " Status: " + saved.getStatus(),
-                            "Hello " + saved.getCustomerName() + ",\n\n"
-                                    + "Your order " + saved.getOrderCode()
-                                    + " status is now: " + saved.getStatus()
-                                    + "." + reasonSuffix
-                                    + "\n\nThank you,\nPucào Café"
+                            saved.getOrderCode() + " (" + saved.getCustomerName() + ") is now " + saved.getStatus() + "." + reasonSuffix,
+                            "Pucào Café — Order " + saved.getOrderCode() + " Status: " + saved.getStatus(),
+                            "Hello " + saved.getCustomerName() + ",\n\nYour order " + saved.getOrderCode()
+                                    + " status is now: " + saved.getStatus() + "." + reasonSuffix + "\n\nThank you,\nPucào Café"
                     );
 
                     return ResponseEntity.ok(saved);
@@ -148,11 +132,7 @@ public class OrderService {
     }
 
     public DeliveryZone createZone(DeliveryZone zone) {
-
-        if (zone.getIsActive() == null) {
-            zone.setIsActive(true);
-        }
-
+        if (zone.getIsActive() == null) zone.setIsActive(true);
         return zoneRepository.save(zone);
     }
 
@@ -202,7 +182,6 @@ public class OrderService {
                 "totalSales", totalSales,
                 "orderCount", all.size(),
                 "pickupCount", pickupCount,
-                "deliveryCount", deliveryCount
-        );
+                "deliveryCount", deliveryCount);
     }
 }

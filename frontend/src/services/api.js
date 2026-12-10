@@ -50,7 +50,7 @@ export const api = {
   updateZone: (id, payload) => request(`/delivery-zones/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
 
   // Payments
-  getPayments: () => request('/payments'),
+  getPayments: (email) => request(email ? `/payments?email=${encodeURIComponent(email)}` : '/payments'),
   submitPayment: (payload) => request('/payments', { method: 'POST', body: JSON.stringify(payload) }),
   verifyPayment: (id, status) => request(`/payments/${id}/verify`, { method: 'PATCH', body: JSON.stringify({ status }) }),
   refundPayment: (id) => request(`/payments/${id}/refund`, { method: 'PATCH' }),

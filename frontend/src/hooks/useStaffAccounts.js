@@ -8,6 +8,9 @@ export function useStaffAccounts() {
     api.getStaffAccounts().then((data) => Array.isArray(data) && setStaffAccounts(data)).catch(() => {})
   }, [])
 
+  // Forget the staff list (used when no staff or admin is logged in)
+  const clear = useCallback(() => setStaffAccounts([]), [])
+
   const createStaff = async (payload) => {
     try {
       const created = await api.createStaffAccount(payload)
@@ -27,5 +30,5 @@ export function useStaffAccounts() {
     setStaffAccounts((prev) => prev.map((u) => (u.id === staff.id ? { ...u, isActive: nextActive } : u)))
   }
 
-  return { staffAccounts, refresh, createStaff, toggleStaff }
+  return { staffAccounts, refresh, clear, createStaff, toggleStaff }
 }

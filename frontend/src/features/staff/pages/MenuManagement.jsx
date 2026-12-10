@@ -3,8 +3,64 @@ import { Button, Icon, Modal, StatusBadge } from '../../../components/ui/index'
 import { peso } from '../../../data/seed'
 
 const MAX_RAW_FILE_BYTES = 5 * 1024 * 1024
-const MAX_IMAGE_DIM = 400
-const MAX_DATA_URL_CHARS = 120000
+const MAX_IMAGE_DIM = 600
+const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '')
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
+const STORAGE_BUCKET = import.meta.env.VITE_SUPABASE_STORAGE_BUCKET || 'menu-images'
+
+function compressImageToBlob(file) {
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file)
+    const img = new Image()
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl)
+      const scale = Math.min(1, MAX_IMAGE_DIM / Math.max(img.width, img.height))
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.max(1, Math.round(img.width * scale))
+      canvas.height = Math.max(1, Math.round(img.height * scale))
+      const ctx = canvas.getContext('2d')
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+      canvas.toBlob(
+        (blob) => (blob ? resolve(blob) : reject(new Error('Could not compress image.'))),
+        'image/jpeg',
+        0.8,
+      )
+    }
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl)
+      reject(new Error('Could not read that image file.'))
+    }
+    img.src = objectUrl
+  })
+}
+
+async function uploadToSupabaseStorage(blob, productName) {
+  const slug = (productName || 'item')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 40)
+  const filePath = `${slug || 'item'}-${Date.now()}.jpg`
+  const uploadUrl = `${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${filePath}`
+
+  const res = await fetch(uploadUrl, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      'Content-Type': 'image/jpeg',
+      'x-upsert': 'true',
+    },
+    body: blob,
+  })
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '')
+    throw new Error(errText || `Upload failed (${res.status})`)
+  }
+
+  return `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${filePath}`
+}
 
 export function MenuManagement({ products, categories, onSaveProduct, onArchiveProduct, onCreateCategory }) {
   const [tab, setTab] = useState('Products')
@@ -15,6 +71,7 @@ export function MenuManagement({ products, categories, onSaveProduct, onArchiveP
   const [price, setPrice] = useState('')
   const [imageURL, setImageURL] = useState('')
   const [imageError, setImageError] = useState('')
+  const [uploadingImage, setUploadingImage] = useState(false)
   const [newCategory, setNewCategory] = useState('')
 
   const openAdd = () => {
@@ -37,7 +94,7 @@ export function MenuManagement({ products, categories, onSaveProduct, onArchiveP
     setImageError('')
   }
 
-  const handlePhotoFile = (e) => {
+  const handlePhotoFile = async (e) => {
     const file = e.target.files?.[0]
     if (!file) return
     setImageError('')
@@ -48,33 +105,31 @@ export function MenuManagement({ products, categories, onSaveProduct, onArchiveP
       return
     }
 
-    const objectUrl = URL.createObjectURL(file)
-    const img = new Image()
-    img.onload = () => {
-      URL.revokeObjectURL(objectUrl)
-      const scale = Math.min(1, MAX_IMAGE_DIM / Math.max(img.width, img.height))
-      const canvas = document.createElement('canvas')
-      canvas.width = Math.max(1, Math.round(img.width * scale))
-      canvas.height = Math.max(1, Math.round(img.height * scale))
-      const ctx = canvas.getContext('2d')
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+      setImageError('Photo upload is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, or paste an image URL below.')
+      e.target.value = ''
+      return
+    }
 
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.72)
-      if (dataUrl.length > MAX_DATA_URL_CHARS) {
-        setImageError('Image is still too large after compression. Please use a smaller image or URL.')
-        return
-      }
-      setImageURL(dataUrl)
+    setUploadingImage(true)
+    try {
+      const blob = await compressImageToBlob(file)
+      const publicUrl = await uploadToSupabaseStorage(blob, name)
+      setImageURL(publicUrl)
+    } catch (err) {
+      setImageError(err?.message || 'Failed to upload image.')
+    } finally {
+      setUploadingImage(false)
+      e.target.value = ''
     }
-    img.onerror = () => {
-      URL.revokeObjectURL(objectUrl)
-      setImageError('Could not read that image file.')
-    }
-    img.src = objectUrl
   }
 
   const handleSave = async () => {
-    if (!name.trim()) return
+    if (!name.trim() || uploadingImage) return
+    if (imageURL.trim().toLowerCase().startsWith('data:')) {
+      setImageError('Base64 data URLs are not allowed. Please upload a file or paste a normal image URL.')
+      return
+    }
 
     await onSaveProduct({
       ...editing,
@@ -233,9 +288,10 @@ export function MenuManagement({ products, categories, onSaveProduct, onArchiveP
             </div>
             <div>
               <label>Product photo (max 5 MB, auto-resized)</label>
-              <input type="file" accept="image/*" onChange={handlePhotoFile} />
+              <input type="file" accept="image/*" disabled={uploadingImage} onChange={handlePhotoFile} />
             </div>
           </div>
+          {uploadingImage && <p style={{ fontSize: 13, marginTop: 4 }}>Uploading image...</p>}
           {imageError && <p style={{ color: '#b91c1c', fontSize: 13, marginTop: 4 }}>{imageError}</p>}
           <label>Or paste image path / URL</label>
           <input
@@ -250,7 +306,9 @@ export function MenuManagement({ products, categories, onSaveProduct, onArchiveP
             <Button variant="outline" onClick={handleCloseEditor}>
               Cancel
             </Button>
-            <Button onClick={handleSave}>Save product</Button>
+            <Button disabled={uploadingImage} onClick={handleSave}>
+              {uploadingImage ? 'Uploading...' : 'Save product'}
+            </Button>
           </div>
         </Modal>
       )}

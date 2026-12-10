@@ -30,6 +30,18 @@ public class PaymentService {
         return paymentRepository.findAllByOrderBySubmittedAtDesc();
     }
 
+    // Customers only get the payments that belong to their own orders
+    public List<Payment> getPaymentsForCustomer(String email) {
+        List<Long> orderIDs = orderRepository.findByCustomerEmailOrderByCreatedAtDesc(email)
+                .stream()
+                .map(CafeOrder::getOrderID)
+                .toList();
+        if (orderIDs.isEmpty()) {
+            return List.of();
+        }
+        return paymentRepository.findByOrderIDInOrderBySubmittedAtDesc(orderIDs);
+    }
+
     public Payment submitPayment(Payment payment) {
         if (payment.getStatus() == null || payment.getStatus().isBlank()) {
             payment.setStatus("Pending");

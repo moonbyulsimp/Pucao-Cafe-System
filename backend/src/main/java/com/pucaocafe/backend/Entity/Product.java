@@ -36,32 +36,78 @@ public class Product {
     @Column(length = 80)
     private String subheading;
 
-    public Product() {}
+    public Product() {
+    }
 
-    public Long getProductID() { return productID; }
-    public void setProductID(Long productID) { this.productID = productID; }
+    public Long getProductID() {
+        return productID;
+    }
 
-    public Long getCategoryID() { return categoryID; }
-    public void setCategoryID(Long categoryID) { this.categoryID = categoryID; }
+    public void setProductID(Long productID) {
+        this.productID = productID;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public Long getCategoryID() {
+        return categoryID;
+    }
 
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
+    public void setCategoryID(Long categoryID) {
+        this.categoryID = categoryID;
+    }
 
-    public BigDecimal getPrice() { return price; }
-    public void setPrice(BigDecimal price) { this.price = price; }
+    public String getName() {
+        return name;
+    }
 
-    public Boolean getIsAvailable() { return isAvailable; }
-    public void setIsAvailable(Boolean isAvailable) { this.isAvailable = isAvailable; }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    public Boolean getIsArchived() { return isArchived; }
-    public void setIsArchived(Boolean isArchived) { this.isArchived = isArchived; }
+    public String getDescription() {
+        return description;
+    }
 
-    public String getImageURL() { return imageURL; }
-    public void setImageURL(String imageURL) { this.imageURL = imageURL; }
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-    public String getSubheading() { return subheading; }
-    public void setSubheading(String subheading) { this.subheading = subheading; }
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public Boolean getIsAvailable() {
+        return isAvailable;
+    }
+
+    public void setIsAvailable(Boolean isAvailable) {
+        this.isAvailable = isAvailable;
+    }
+
+    public Boolean getIsArchived() {
+        return isArchived;
+    }
+
+    public void setIsArchived(Boolean isArchived) {
+        this.isArchived = isArchived;
+    }
+
+    public String getImageURL() {
+        return imageURL;
+    }
+
+    public void setImageURL(String imageURL) {
+        this.imageURL = imageURL;
+    }
+
+    public String getSubheading() {
+        return subheading;
+    }
+
+    public void setSubheading(String subheading) {
+        this.subheading = subheading;
+    }
 }

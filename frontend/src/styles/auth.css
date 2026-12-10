@@ -8,7 +8,7 @@
 
 .auth-story {
     padding: 55px clamp(36px, 6vw, 90px);
-    background: linear-gradient(140deg, #5c3d2bdb, #3a2419e8), url('/pucao-hero.png') center/cover;
+    background: linear-gradient(140deg, #5c3d2bdb, #3a2419e8), url('/pucao-hero.webp') center/cover;
     color: white;
     display: flex;
     flex-direction: column;

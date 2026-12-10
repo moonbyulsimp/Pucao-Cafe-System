@@ -44,6 +44,7 @@ export function CustomerApp({
   reference,
   onPlaceOrder,
   onSubmitPayment,
+  onRefreshOrders,
   onUpdateOrderStatus,
   onSaveProfile,
   onMarkNotificationRead,
@@ -95,7 +96,13 @@ export function CustomerApp({
         onSubmitPayment={onSubmitPayment}
       />
     ),
-    "payment-waiting": <PaymentWaiting go={setPage} />,
+    "payment-waiting": (
+      <PaymentWaiting
+        order={liveActiveOrder}
+        go={setPage}
+        onRefresh={onRefreshOrders}
+      />
+    ),
     "payment-failed": <PaymentFailed go={setPage} />,
     confirmation: (
       <Confirmation order={liveActiveOrder} reference={reference} go={setPage} />

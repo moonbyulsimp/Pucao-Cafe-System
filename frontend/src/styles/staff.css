@@ -1086,7 +1086,7 @@
   .hero-copy {
     padding: 75px 24px;
     min-height: 500px;
-    background: linear-gradient(90deg, #3b251ee8, #4a3026ae), url('/pucao-hero.png') center/cover;
+    background: linear-gradient(90deg, #3b251ee8, #4a3026ae), url('/pucao-hero.webp') center/cover;
   }
 
   .hero-copy h1 {
