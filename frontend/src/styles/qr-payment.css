@@ -49,7 +49,7 @@
 
 .payment-actions {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
@@ -61,6 +61,23 @@
     padding: 6px 8px;
     font-size: 9px;
     font-weight: 700;
+    cursor: pointer;
+}
+
+.payment-actions button.icon-action {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .15s, filter .15s;
+}
+
+.payment-actions button.icon-action:hover {
+    transform: translateY(-1px);
+    filter: brightness(.95);
 }
 
 .payment-actions button.fail {

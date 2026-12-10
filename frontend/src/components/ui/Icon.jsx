@@ -9,6 +9,7 @@ export function Icon({ name, size = 20 }) {
     minus: 'M5 12h14',
     clock: 'M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
     check: 'm5 12 4 4L19 6',
+    x: 'M18 6 6 18M6 6l12 12',
     search: 'm21 21-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
     coffee: 'M5 8h11v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Zm11 2h2a3 3 0 0 1 0 6h-2M8 4h.01M12 4h.01',
     logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',

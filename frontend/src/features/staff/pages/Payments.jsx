@@ -56,9 +56,23 @@ export function Payments({ payments, orders, onVerifyPayment, onRefundPayment })
                 <span className="payment-actions">
                   {p.status === 'Pending' ? (
                     <>
-                      <button onClick={() => onVerifyPayment(p.paymentID, p.orderID, 'Successful')}>Mark as Successful</button>
-                      <button className="fail" onClick={() => onVerifyPayment(p.paymentID, p.orderID, 'Failed')}>
-                        Mark as Failed
+                      <button
+                        type="button"
+                        className="icon-action"
+                        aria-label="Mark as Successful"
+                        title="Mark as Successful"
+                        onClick={() => onVerifyPayment(p.paymentID, p.orderID, 'Successful')}
+                      >
+                        <Icon name="check" size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        className="icon-action fail"
+                        aria-label="Mark as Failed"
+                        title="Mark as Failed"
+                        onClick={() => onVerifyPayment(p.paymentID, p.orderID, 'Failed')}
+                      >
+                        <Icon name="x" size={18} />
                       </button>
                     </>
                   ) : p.status === 'Successful' ? (
