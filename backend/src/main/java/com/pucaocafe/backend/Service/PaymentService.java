@@ -9,10 +9,12 @@ import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 @Service
 public class PaymentService {
+    private static final int MAX_REFERENCE_LENGTH = 20;
     private final PaymentRepository paymentRepository;
     private final OrderRepository orderRepository;
     private final NotificationService notificationService;
@@ -42,7 +44,25 @@ public class PaymentService {
         return paymentRepository.findByOrderIDInOrderBySubmittedAtDesc(orderIDs);
     }
 
+    public String validateAndNormalizeReference(String rawReference) {
+        if (rawReference == null || rawReference.isEmpty()) {
+            throw new IllegalArgumentException("Reference number is required.");
+        }
+        if (rawReference.length() > MAX_REFERENCE_LENGTH && rawReference.matches("^[A-Za-z0-9]+$")) {
+            throw new IllegalArgumentException("Reference number must not exceed 20 characters.");
+        }
+        if (!rawReference.matches("^[A-Za-z0-9]+$")) {
+            throw new IllegalArgumentException("Only letters and numbers are allowed.");
+        }
+        return rawReference.toUpperCase(Locale.ROOT);
+    }
+
     public Payment submitPayment(Payment payment) {
+        if (payment == null) {
+            throw new IllegalArgumentException("Payment details are required.");
+        }
+        payment.setReferenceNumber(validateAndNormalizeReference(payment.getReferenceNumber()));
+
         if (payment.getStatus() == null || payment.getStatus().isBlank()) {
             payment.setStatus("Pending");
         }
